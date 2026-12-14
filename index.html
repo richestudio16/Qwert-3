@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE PLAY | Quest Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">🌙</div>
+    <div>
+      <p class="subtitle">LINE PLAY · EVENT COMPANION</p>
+      <h1>Quest Board</h1>
+      <p class="description">Track every emoji. Collect every heart.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <div>
+        <h2>My Activities ✦</h2>
+        <p>Manage your events and representatives.</p>
+      </div>
+      <button class="primary-btn" onclick="openForm()">
+        ＋ New Activity
+      </button>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>Activities</span>
+        <h2 id="activityCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <span>Representatives</span>
+        <h2 id="repCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <span>Emoji Stamps</span>
+        <h2 id="stampCount">0</h2>
+      </div>
+    </section>
+
+    <section id="activityList" class="activity-grid"></section>
+
+  </main>
+
+  <!-- ACTIVITY FORM -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 id="formTitle">New Activity ✦</h2>
+        <button class="close-btn" onclick="closeForm()">×</button>
+      </div>
+
+      <form id="activityForm">
+
+        <label>Activity Name</label>
+        <input id="name" required placeholder="Event name">
+
+        <label>Organizer</label>
+        <input id="organizer" placeholder="Organizer name">
+
+        <div class="form-row">
+          <div>
+            <label>Deadline</label>
+            <input id="deadline" type="datetime-local">
+          </div>
+          <div>
+            <label>Late +</label>
+            <input id="late" placeholder="e.g. 2 hours">
+          </div>
+        </div>
+
+        <label>Emoji Rate</label>
+        <input id="emojiRate" required placeholder="30🚙🍒">
+        <small>Example: 30🚙🍒 = 30 hearts per emoji, 60 hearts total.</small>
+
+        <label>Representatives (ตท.)</label>
+        <input id="representatives"
+          placeholder="Name 1, Name 2, Name 3">
+        <small>Separate names with commas.</small>
+
+        <button class="primary-btn save-btn" type="submit">
+          Save Activity ✦
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    Made with ♡ for LINE PLAY
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+                            </html>
+                            
